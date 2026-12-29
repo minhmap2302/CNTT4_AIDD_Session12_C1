@@ -1,0 +1,51 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (144.054154ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.569368ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (5.668934ms)
+✔ hai lịch liền kề đều được nhận (4.87595ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (8.833828ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (2.879291ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (8.681136ms)
+✔ hủy lịch không tồn tại trả 404 (2.129612ms)
+✔ AC-02: từ chối hủy lịch ngày hôm trước, giữ nguyên dữ liệu (155.104971ms)
+✔ AC-02: từ chối ngay từ phút bắt đầu theo giờ Việt Nam (9.805043ms)
+✔ AC-05: hủy chuỗi từ buổi đã bắt đầu bị từ chối toàn bộ (9.308468ms)
+✔ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (15.300994ms)
+✔ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (8.563647ms)
+✔ Hồi quy AC-05: hủy từ buổi giữa chuỗi tương lai, giữ buổi trước và buổi đã hủy (9.500681ms)
+✔ Hồi quy AC-01: vẫn cho hủy lịch còn cách giờ bắt đầu ít nhất 5 phút (6.25859ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 350.713879
+
+Exit code (npm test): 0
+
+$ npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> vite build
+
+vite v7.1.5 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.28 kB
+dist/assets/index-CgUUFkXM.css    5.25 kB │ gzip:  1.54 kB
+dist/assets/index-DFrNQeQG.js   198.24 kB │ gzip: 62.41 kB
+✓ built in 959ms
+
+Exit code (npm run build): 0
+
+$ git diff --check
+PASS

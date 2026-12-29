@@ -1,0 +1,6 @@
+PASS: Cùng DB thực tế từ v0.1, bản ghi ID 4 giữ nguyên tất cả trường: {"id": 4, "roomId": 1, "roomName": "Phòng Sen", "owner": "Nam", "title": "Lịch tạo ở v0.1", "date": "2099-01-01", "startTime": "09:00", "endTime": "10:00", "status": "booked", "seriesId": null}
+PASS: Bản ghi v0.1 được hủy trên v0.2 bằng API, không xóa: {"id": 4, "roomId": 1, "roomName": "Phòng Sen", "owner": "Nam", "title": "Lịch tạo ở v0.1", "date": "2099-01-01", "startTime": "09:00", "endTime": "10:00", "status": "cancelled", "seriesId": null}
+PASS: Hủy lại trả HTTP 409.
+PASS: Lịch đã bắt đầu bị từ chối HTTP 409; không thay đổi bản ghi.
+PASS: Khung giờ được mở và đặt lại thành công.
+Phạm vi: kiểm API trên npm start; không phải kiểm bằng nút UI.

@@ -113,3 +113,8 @@ Tính năng **đặt lịch lặp hằng tuần** cho phép đặt một chuỗi
    - Tuần 1 (`04/01/2027`) vẫn giữ trạng thái `Đã đặt`; tuần 2 (`11/01/2027`) và tuần 3 (`18/01/2027`) chuyển sang `Đã hủy`. Tải lại trang trạng thái vẫn giữ nguyên.
 7. **Tuân thủ giao diện & định dạng:**
    - Mọi ngày hiển thị dạng `DD/MM/YYYY`, danh sách dùng thẻ (không dùng `<table>`), các nút chính dùng màu `#b3121b`, hiển thị tốt trên kích thước màn hình điện thoại.
+
+---
+
+## Bổ sung từ v0.2 (Session 12)
+Quy tắc hủy tại mục 3.3 và các ví dụ lịch hủy trước đây được áp dụng với điều kiện lịch được chọn còn ở trạng thái Đã đặt **và chưa bắt đầu**. Nếu đã hủy/đã bắt đầu thì API trả 409, không thay đổi bất kỳ buổi nào. Xem [cancellation-rules.md](cancellation-rules.md). Khi nghiệm thu các ví dụ ngày cũ, chọn ngày tương lai tương đương.
