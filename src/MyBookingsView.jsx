@@ -27,6 +27,11 @@ export default function MyBookingsView() {
     loadBookings();
   }, [loadBookings]);
 
+  const closeConfirm = () => {
+    setConfirmTarget(null);
+    setError('');
+  };
+
   const handleConfirmCancel = async (scope = 'single') => {
     if (!confirmTarget) return;
     setCancelling(true);
@@ -57,7 +62,7 @@ export default function MyBookingsView() {
     <section className="page-section">
       <h1 className="page-title">Lịch của tôi</h1>
 
-      {error && <p className="feedback error">{error}</p>}
+      {error && !confirmTarget && <p className="feedback error" role="alert">{error}</p>}
 
       {loading ? (
         <p className="muted-text">Đang tải lịch đặt...</p>
@@ -85,7 +90,7 @@ export default function MyBookingsView() {
                     <button
                       type="button"
                       className="btn-cancel"
-                      onClick={() => setConfirmTarget(booking)}
+                      onClick={() => { setError(''); setConfirmTarget(booking); }}
                     >
                       Hủy lịch
                     </button>
@@ -98,7 +103,7 @@ export default function MyBookingsView() {
       )}
 
       {confirmTarget && (
-        <div className="modal-backdrop" role="presentation" onClick={() => !cancelling && setConfirmTarget(null)}>
+        <div className="modal-backdrop" role="presentation" onClick={() => !cancelling && closeConfirm()}>
           <div
             className="modal"
             role="dialog"
@@ -113,12 +118,13 @@ export default function MyBookingsView() {
               Bạn có chắc muốn hủy lịch &ldquo;{confirmTarget.title}&rdquo; tại {confirmTarget.roomName} vào{' '}
               {formatDateVN(confirmTarget.date)} ({confirmTarget.startTime}–{confirmTarget.endTime})?
             </p>
+            {error && <p className="feedback error" role="alert">{error}</p>}
             <div className="modal-actions">
               <button
                 type="button"
                 className="btn-secondary"
                 disabled={cancelling}
-                onClick={() => setConfirmTarget(null)}
+                onClick={closeConfirm}
               >
                 Quay lại
               </button>
