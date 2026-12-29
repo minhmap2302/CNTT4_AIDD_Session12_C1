@@ -1,7 +1,7 @@
 # Đặt phòng họp — Session 12
 
 **Bản chạy cục bộ:** [http://localhost:5191](http://localhost:5191) (sau khi chạy `npm start`).
-**Bản công khai / video:** Chưa triển khai — cần hoàn tất kiểm thử giao diện (UI) trên trình duyệt, triển khai công khai (hoặc quay video cục bộ) và cập nhật đường dẫn tại đây trước khi nộp LMS.
+**Bản công khai / video:** Chưa triển khai — đã hoàn tất kiểm thử giao diện cục bộ (`AC-01` đến `AC-05` đều `PASS`); cần triển khai công khai (hoặc quay video cục bộ) và cập nhật đường dẫn tại đây trước khi nộp LMS.
 
 Phiên bản `v0.2` (bản cục bộ đã build) được phát triển từ `starter-booking-app` chính thức của Session 11 (`v0.1`).
 
@@ -36,5 +36,5 @@ Mở trình duyệt tại `http://localhost:5191`. Ứng dụng dùng SQLite tí
 
 ## Phiên bản
 - `v0.1`: Nguyên trạng starter chính thức từ Session 11.
-- `v0.2`: Bản ứng dụng đã hoàn tất kiểm thử tự động và build cục bộ (tag cục bộ `v0.2`; chưa phát hành công khai).
+- `v0.2`: Bản ứng dụng đã hoàn tất kiểm thử tự động (`15/15 PASS`), kiểm thử giao diện cục bộ (`AC-01` đến `AC-05` đều `PASS`) và build cục bộ (tag cục bộ `v0.2`; chưa phát hành công khai).
 - Lưu ý: Không sử dụng địa chỉ `localhost` làm đường dẫn nộp công khai. Cần hoàn tất cổng nghiệm thu cuối trong [docs/deploy.md](docs/deploy.md).
