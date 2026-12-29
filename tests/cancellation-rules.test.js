@@ -55,3 +55,41 @@ test('AC-05: hủy chuỗi từ buổi đã bắt đầu bị từ chối toàn 
   assert.equal(response.body.error, 'Không thể hủy lịch đã bắt đầu');
   assert.deepEqual((await app.listBookings()).filter((booking) => booking.seriesId === created.body.seriesId), original);
 });
+
+test('AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409', async () => {
+  const title = 'Lịch tương lai hủy hai lần';
+  const date = '2099-01-01';
+  assert.equal((await app.book({title, date})).status, 201);
+  const original = await findByTitle(title);
+  const first = await cancel(original.id);
+  assert.equal(first.status, 200);
+  assert.deepEqual(first.body.cancelledIds, [original.id]);
+  const cancelled = await findByTitle(title);
+  assert.deepEqual(cancelled, {...original, status: 'cancelled'});
+  const rooms = (await app.api(`/api/rooms?date=${date}`)).body;
+  assert.deepEqual(rooms.find((room) => room.id === original.roomId).bookedSlots, []);
+  assert.equal((await app.book({date, title: 'Đặt lại khung giờ đã hủy'})).status, 201);
+
+  const response = await cancel(original.id, 'single', 'POST');
+  assert.equal(response.status, 409);
+  assert.equal(response.body.error, 'Lịch này đã được hủy');
+  assert.deepEqual(await findByTitle(title), cancelled);
+  assert.equal((await findByTitle('Đặt lại khung giờ đã hủy')).status, 'booked');
+});
+
+test('AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi', async () => {
+  const title = 'Chuỗi tương lai có buổi đã hủy';
+  const created = await app.book({roomId: 2, title, date: '2099-02-01', repeatWeekly: true, weeks: 3});
+  assert.equal(created.status, 201);
+  const list = async () => (await app.listBookings()).filter((booking) => booking.seriesId === created.body.seriesId);
+  const original = await list();
+  assert.equal(original.length, 3);
+  assert.equal((await cancel(original[1].id)).status, 200);
+
+  const afterFirst = await list();
+  assert.deepEqual(afterFirst.map((booking) => booking.status), ['booked', 'cancelled', 'booked']);
+  const response = await cancel(original[1].id, 'following');
+  assert.equal(response.status, 409);
+  assert.equal(response.body.error, 'Lịch này đã được hủy');
+  assert.deepEqual(await list(), afterFirst);
+});

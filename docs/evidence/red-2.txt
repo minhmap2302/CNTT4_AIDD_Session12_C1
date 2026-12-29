@@ -1,0 +1,66 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (264.817636ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (13.445658ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (21.536658ms)
+✔ hai lịch liền kề đều được nhận (55.389562ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (16.010727ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (8.077158ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (15.302105ms)
+✔ hủy lịch không tồn tại trả 404 (6.934693ms)
+✔ AC-02: từ chối hủy lịch ngày hôm trước, giữ nguyên dữ liệu (257.440539ms)
+✔ AC-02: từ chối ngay từ phút bắt đầu theo giờ Việt Nam (83.521116ms)
+✔ AC-05: hủy chuỗi từ buổi đã bắt đầu bị từ chối toàn bộ (17.328699ms)
+✖ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (17.444579ms)
+✖ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (9.997221ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 599.734694
+
+✖ failing tests:
+
+test at tests/cancellation-rules.test.js:59:1
+✖ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (17.444579ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:74:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cancellation-rules.test.js:80:1
+✖ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (9.997221ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:92:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Exit code: 1
