@@ -117,4 +117,4 @@ Tính năng **đặt lịch lặp hằng tuần** cho phép đặt một chuỗi
 ---
 
 ## Bổ sung từ v0.2 (Session 12)
-Quy tắc hủy tại mục 3.3 và các ví dụ lịch hủy trước đây được áp dụng với điều kiện lịch được chọn còn ở trạng thái Đã đặt **và chưa bắt đầu**. Nếu đã hủy/đã bắt đầu thì API trả 409, không thay đổi bất kỳ buổi nào. Xem [cancellation-rules.md](cancellation-rules.md). Khi nghiệm thu các ví dụ ngày cũ, chọn ngày tương lai tương đương.
+Quy tắc hủy tại mục 3.3 và các ví dụ thao tác hủy ở trên được áp dụng với điều kiện lịch được chọn còn ở trạng thái `Đã đặt` **và chưa bắt đầu** theo giờ Việt Nam (`UTC+07:00`). Nếu lịch đã hủy hoặc đã bắt đầu, API trả về `HTTP 409` và không làm thay đổi bất kỳ buổi nào. Xem chi tiết tại [cancellation-rules.md](cancellation-rules.md). Khi nghiệm thu các ví dụ mốc ngày cũ ở trên, chọn ngày tương lai tương đương.
