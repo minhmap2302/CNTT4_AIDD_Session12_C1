@@ -1,9 +1,10 @@
 # Đặt phòng họp — Session 12
 
-**Bản chạy cục bộ:** [http://localhost:5191](http://localhost:5191) (sau khi chạy `npm start`).
-**Bản công khai / video:** Chưa triển khai — đã hoàn tất kiểm thử giao diện cục bộ (`AC-01` đến `AC-05` đều `PASS`); cần triển khai công khai (hoặc quay video cục bộ) và cập nhật đường dẫn tại đây trước khi nộp LMS.
+**Video demo bản v0.2:** https://drive.google.com/file/d/1nBJxzmiXRzTpfvw9ba_4xwyLEGXSBKnL/view?usp=sharing
+**Lý do không triển khai online:** Lựa chọn phương án video demo chạy bằng `npm start` theo yêu cầu đề bài (thay cho triển khai công khai).
+**Bản chạy cục bộ:** `http://localhost:5191` (sau khi chạy `npm start`).
 
-Phiên bản `v0.2` (bản cục bộ đã build) được phát triển từ `starter-booking-app` chính thức của Session 11 (`v0.1`).
+Phiên bản `v0.2` được phát triển từ `starter-booking-app` chính thức của Session 11 (`v0.1`).
 
 ## Quy tắc mới ở v0.2
 - Không cho phép hủy lịch khi đã đến hoặc qua giờ bắt đầu theo giờ Việt Nam (`UTC+07:00`).
@@ -36,5 +37,5 @@ Mở trình duyệt tại `http://localhost:5191`. Ứng dụng dùng SQLite tí
 
 ## Phiên bản
 - `v0.1`: Nguyên trạng starter chính thức từ Session 11.
-- `v0.2`: Bản ứng dụng đã hoàn tất kiểm thử tự động (`15/15 PASS`), kiểm thử giao diện cục bộ (`AC-01` đến `AC-05` đều `PASS`) và build cục bộ (tag cục bộ `v0.2`; chưa phát hành công khai).
-- Lưu ý: Không sử dụng địa chỉ `localhost` làm đường dẫn nộp công khai. Cần hoàn tất cổng nghiệm thu cuối trong [docs/deploy.md](docs/deploy.md).
+- `v0.2`: Bản phát hành hoàn chỉnh đã qua kiểm thử tự động (`15/15 PASS`), kiểm thử giao diện cục bộ (`AC-01` đến `AC-05` đều `PASS`), build sản phẩm và kèm video demo chạy bằng `npm start`.
+- Xem quy trình triển khai công khai (nếu cần) và hướng dẫn quay lại `v0.1` trong [docs/deploy.md](docs/deploy.md).
