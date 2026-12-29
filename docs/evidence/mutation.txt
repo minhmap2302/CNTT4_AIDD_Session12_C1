@@ -1,0 +1,118 @@
+$ git diff -- server/index.js
+diff --git a/server/index.js b/server/index.js
+index 9343360..e1ca806 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -196,10 +196,6 @@ createServer(async (request, response) => {
+     const existing = db.prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?').get(bookingId);
+     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+ 
+-    if (existing.status === 'cancelled') {
+-      return send(response, 409, {error: 'Lịch này đã được hủy'});
+-    }
+-
+     // Booking dates and times are entered in Vietnam local time (UTC+07:00).
+     const startAt = Date.parse(`${existing.date}T${existing.startTime}:00+07:00`);
+     if (startAt <= Date.now()) {
+
+$ npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (154.884238ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.036748ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (7.930879ms)
+✔ hai lịch liền kề đều được nhận (16.664709ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (11.374543ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (7.928145ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (18.281793ms)
+✔ hủy lịch không tồn tại trả 404 (3.585909ms)
+✔ AC-02: từ chối hủy lịch ngày hôm trước, giữ nguyên dữ liệu (168.031756ms)
+✔ AC-02: từ chối ngay từ phút bắt đầu theo giờ Việt Nam (11.877255ms)
+✔ AC-05: hủy chuỗi từ buổi đã bắt đầu bị từ chối toàn bộ (15.975949ms)
+✖ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (25.327331ms)
+✖ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (23.576279ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.108044
+
+✖ failing tests:
+
+test at tests/cancellation-rules.test.js:59:1
+✖ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (25.327331ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:74:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/cancellation-rules.test.js:80:1
+✖ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (23.576279ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:92:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+Exit code: 1
+
+$ git restore server/index.js
+
+$ git diff -- server/index.js tests
+
+$ npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (208.017663ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (8.113205ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (32.30194ms)
+✔ hai lịch liền kề đều được nhận (31.803893ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (12.094754ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (5.829127ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (9.329978ms)
+✔ hủy lịch không tồn tại trả 404 (4.31005ms)
+✔ AC-02: từ chối hủy lịch ngày hôm trước, giữ nguyên dữ liệu (301.020612ms)
+✔ AC-02: từ chối ngay từ phút bắt đầu theo giờ Việt Nam (51.579862ms)
+✔ AC-05: hủy chuỗi từ buổi đã bắt đầu bị từ chối toàn bộ (11.282473ms)
+✔ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (21.48975ms)
+✔ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (11.060687ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 542.32342
+
+Exit code: 0
