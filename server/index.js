@@ -196,6 +196,10 @@ createServer(async (request, response) => {
     const existing = db.prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?').get(bookingId);
     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
 
+    if (existing.status === 'cancelled') {
+      return send(response, 409, {error: 'Lịch này đã được hủy'});
+    }
+
     // Booking dates and times are entered in Vietnam local time (UTC+07:00).
     const startAt = Date.parse(`${existing.date}T${existing.startTime}:00+07:00`);
     if (startAt <= Date.now()) {
