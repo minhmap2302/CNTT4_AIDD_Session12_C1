@@ -1,0 +1,30 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (206.145909ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (6.087779ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (6.59572ms)
+✔ hai lịch liền kề đều được nhận (11.528922ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (7.979277ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (4.014949ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (8.51755ms)
+✔ hủy lịch không tồn tại trả 404 (2.554976ms)
+✔ AC-02: từ chối hủy lịch ngày hôm trước, giữ nguyên dữ liệu (215.756175ms)
+✔ AC-02: từ chối ngay từ phút bắt đầu theo giờ Việt Nam (12.26932ms)
+✔ AC-05: hủy chuỗi từ buổi đã bắt đầu bị từ chối toàn bộ (12.305565ms)
+✔ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (21.251118ms)
+✔ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (13.503476ms)
+✔ Hồi quy AC-05: hủy từ buổi giữa chuỗi tương lai, giữ buổi trước và buổi đã hủy (6.396462ms)
+✔ Hồi quy AC-01: vẫn cho hủy lịch còn cách giờ bắt đầu ít nhất 5 phút (6.433769ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 455.975584
+
+Exit code: 0

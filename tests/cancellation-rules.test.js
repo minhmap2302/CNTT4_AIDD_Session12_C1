@@ -93,3 +93,34 @@ test('AC-05: không thể dùng buổi đã hủy để hủy các buổi sau tr
   assert.equal(response.body.error, 'Lịch này đã được hủy');
   assert.deepEqual(await list(), afterFirst);
 });
+
+test('Hồi quy AC-05: hủy từ buổi giữa chuỗi tương lai, giữ buổi trước và buổi đã hủy', async () => {
+  const created = await app.book({
+    roomId: 3, title: 'Chuỗi tương lai hợp lệ', date: '2099-03-01',
+    repeatWeekly: true, weeks: 4,
+  });
+  assert.equal(created.status, 201);
+  const list = async () => (await app.listBookings()).filter((booking) => booking.seriesId === created.body.seriesId);
+  const original = await list();
+  assert.equal(original.length, 4);
+  assert.equal((await cancel(original[3].id)).status, 200);
+  const response = await cancel(original[1].id, 'following');
+  assert.equal(response.status, 200);
+  assert.deepEqual(response.body.cancelledIds, [original[1].id, original[2].id]);
+  assert.deepEqual(await list(), original.map((booking, i) => i === 0 ? booking : {...booking, status: 'cancelled'}));
+});
+
+test('Hồi quy AC-01: vẫn cho hủy lịch còn cách giờ bắt đầu ít nhất 5 phút', async () => {
+  const title = 'Lịch chưa bắt đầu trong vài phút';
+  let start = vietnamTime(0, 5);
+  if (start.slice(11, 16) === '23:59') start = vietnamTime(1, 5);
+  if (start.slice(11, 16) === '23:59') start = new Date(Date.parse(start) + 60_000).toISOString();
+  const end = new Date(Date.parse(start) + 60_000).toISOString();
+  assert.equal((await app.book({
+    roomId: 2, title, date: start.slice(0, 10),
+    startTime: start.slice(11, 16), endTime: end.slice(11, 16),
+  })).status, 201);
+  const original = await findByTitle(title);
+  assert.equal((await cancel(original.id)).status, 200);
+  assert.deepEqual(await findByTitle(title), {...original, status: 'cancelled'});
+});
