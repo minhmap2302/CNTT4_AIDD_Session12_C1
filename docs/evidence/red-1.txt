@@ -28,9 +28,9 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 test at tests/cancellation-rules.test.js:17:1
 ✖ AC-02: từ chối hủy lịch ngày hôm trước, giữ nguyên dữ liệu (159.2821ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   200 !== 409
-  
+
       at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:22:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1439:7)
@@ -46,9 +46,9 @@ test at tests/cancellation-rules.test.js:17:1
 test at tests/cancellation-rules.test.js:27:1
 ✖ AC-02: từ chối ngay từ phút bắt đầu theo giờ Việt Nam (15.265929ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   200 !== 409
-  
+
       at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:39:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1439:7)
@@ -64,9 +64,9 @@ test at tests/cancellation-rules.test.js:27:1
 test at tests/cancellation-rules.test.js:44:1
 ✖ AC-05: hủy chuỗi từ buổi đã bắt đầu bị từ chối toàn bộ (9.958198ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   200 !== 409
-  
+
       at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:54:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1439:7)

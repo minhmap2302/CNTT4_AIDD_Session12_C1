@@ -6,7 +6,7 @@ index 9343360..e1ca806 100644
 @@ -196,10 +196,6 @@ createServer(async (request, response) => {
      const existing = db.prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?').get(bookingId);
      if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
- 
+
 -    if (existing.status === 'cancelled') {
 -      return send(response, 409, {error: 'Lịch này đã được hủy'});
 -    }
@@ -48,9 +48,9 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 test at tests/cancellation-rules.test.js:59:1
 ✖ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (25.327331ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   200 !== 409
-  
+
       at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:74:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1439:7)
@@ -66,9 +66,9 @@ test at tests/cancellation-rules.test.js:59:1
 test at tests/cancellation-rules.test.js:80:1
 ✖ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (23.576279ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   200 !== 409
-  
+
       at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:92:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1439:7)

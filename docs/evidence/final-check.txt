@@ -49,3 +49,5 @@ Exit code (npm run build): 0
 
 $ git diff --check
 PASS
+
+Lưu ý: các dòng trống chỉ chứa khoảng trắng trong log RED/mutation được chuẩn hóa khi đóng gói; mọi kết quả, lệnh và assertion được giữ nguyên.

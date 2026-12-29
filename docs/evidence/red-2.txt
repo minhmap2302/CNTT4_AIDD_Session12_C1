@@ -30,9 +30,9 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 test at tests/cancellation-rules.test.js:59:1
 ✖ AC-03/04: hủy lần đầu thành công và mở khung giờ, hủy lần hai trả 409 (17.444579ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   200 !== 409
-  
+
       at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:74:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1439:7)
@@ -48,9 +48,9 @@ test at tests/cancellation-rules.test.js:59:1
 test at tests/cancellation-rules.test.js:80:1
 ✖ AC-05: không thể dùng buổi đã hủy để hủy các buổi sau trong chuỗi (9.997221ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   200 !== 409
-  
+
       at TestContext.<anonymous> (file:///workspace/scratch/18d8a8c0d5d0/Session12-Booking/tests/cancellation-rules.test.js:92:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1439:7)
