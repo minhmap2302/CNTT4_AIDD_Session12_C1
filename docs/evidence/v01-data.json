@@ -1,0 +1,12 @@
+{
+  "id": 4,
+  "roomId": 1,
+  "roomName": "Phòng Sen",
+  "owner": "Nam",
+  "title": "Lịch tạo ở v0.1",
+  "date": "2099-01-01",
+  "startTime": "09:00",
+  "endTime": "10:00",
+  "status": "booked",
+  "seriesId": null
+}
